@@ -1,0 +1,71 @@
+export const demoIncidents = [
+  {
+    id: "INC-1042",
+    title: "Payment API 503 After Deployment",
+    date: "2026-08-10T14:30:00Z",
+    service: "Checkout API",
+    severity: "Critical",
+    environment: "Production",
+    rootCause: "Incorrect gateway configuration after deployment v2.8.0.",
+    resolution: "Rollback deployment and restore gateway configuration from backup.",
+    outcome: "Resolved in 11 minutes. Gateway configuration was added to CI/CD validation.",
+    status: "resolved",
+  },
+  {
+    id: "INC-1041",
+    title: "Database Connection Exhaustion",
+    date: "2026-08-08T09:15:00Z",
+    service: "Order Service",
+    severity: "High",
+    environment: "Production",
+    rootCause: "Connection pool limit incorrectly configured to 50 instead of 500 during routine maintenance.",
+    resolution: "Increase pool size to 500 and restart affected pods.",
+    outcome: "Resolved successfully. Added automated check for pool configuration mismatch.",
+    status: "resolved",
+  },
+  {
+    id: "INC-1039",
+    title: "Authentication Service Failure",
+    date: "2026-08-01T22:45:00Z",
+    service: "Auth Service",
+    severity: "Critical",
+    environment: "Production",
+    rootCause: "Expired JWT signing credential.",
+    resolution: "Rotate credential in Vault and restart authentication service instances.",
+    outcome: "Resolved. Set up 30-day expiration alerting in Datadog.",
+    status: "resolved",
+  },
+  {
+    id: "INC-1035",
+    title: "High Latency in Search API",
+    date: "2026-07-28T11:20:00Z",
+    service: "Search API",
+    severity: "Medium",
+    environment: "Production",
+    rootCause: "Missing index on new product category field.",
+    resolution: "Create index concurrently on product_catalog table.",
+    outcome: "Resolved. Latency returned to < 50ms.",
+    status: "resolved",
+  },
+  {
+    id: "INC-1030",
+    title: "Redis Cache Eviction Spike",
+    date: "2026-07-15T16:05:00Z",
+    service: "Session Store",
+    severity: "High",
+    environment: "Staging",
+    rootCause: "Staging Redis instance ran out of memory due to an orphaned load test.",
+    resolution: "Kill load test process and clear test keys from Redis.",
+    outcome: "Resolved. Staging environment stabilized.",
+    status: "resolved",
+  }
+];
+
+export const demoMetrics = {
+  totalIncidents: 42,
+  resolvedIncidents: 42,
+  memoriesCreated: 42,
+  memoriesReused: 15,
+  avgResolutionTimeNoMemory: 42, // minutes
+  avgResolutionTimeWithMemory: 18, // minutes
+};
